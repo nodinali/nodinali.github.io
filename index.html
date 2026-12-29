@@ -1,72 +1,556 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ali Nodin | Personal Page</title>
+
+    <meta name="description" content="Ali Nodin - Industrial Engineering graduate student specializing in Systems Modeling, Data Analytics, and Data-Driven Decision Making.">
+
+    <title>Ali Nodin | Industrial Engineering & Data Analytics</title>
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
+        :root {
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --primary: #1e3a8a;
+            --accent: #3b82f6;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        header {
-            background-color: #222;
-            color: #fff;
-            padding: 20px 0;
-            text-align: center;
+        html {
+            scroll-behavior: smooth;
         }
 
-        main {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 0.2em;
-        }
-
-        p {
-            font-size: 1.2em;
-            line-height: 1.6;
-        }
-
-        footer {
-            background-color: #ddd;
-            text-align: center;
-            padding: 10px;
-            margin-top: 40px;
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
         }
 
         a {
-            color: #0066cc;
+            color: var(--accent);
             text-decoration: none;
         }
 
         a:hover {
             text-decoration: underline;
         }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-content {
+            max-width: 900px;
+            margin: auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+        }
+
+        /* Hero */
+        header {
+            padding: 85px 0 65px;
+            background: linear-gradient(135deg, #eff6ff, #f8fafc);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-label {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin: 12px 0;
+            line-height: 1.15;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 680px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 0.92rem;
+            transition: 0.2s;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #172554;
+            text-decoration: none;
+        }
+
+        .button-outline {
+            border: 1px solid var(--border);
+            color: var(--primary);
+            background: white;
+        }
+
+        .button-outline:hover {
+            background: #eff6ff;
+            text-decoration: none;
+        }
+
+        /* Sections */
+        section {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.55rem;
+            margin-bottom: 22px;
+        }
+
+        .about-text {
+            color: #475569;
+            font-size: 1.05rem;
+            max-width: 800px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: #eaf1ff;
+            color: var(--primary);
+            border: 1px solid #dbeafe;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 1.08rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            margin: 10px 0 0 20px;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .card li {
+            margin-bottom: 5px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .skill-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 18px;
+        }
+
+        .skill-box h3 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .skill-box p {
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        /* Contact */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-links a {
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links {
+                gap: 14px;
+                font-size: 0.82rem;
+            }
+
+            header {
+                padding: 55px 0 45px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 36px 0;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="brand">Ali Nodin</a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
     <header>
-        <h1>Ali Nodin</h1>
-        <p>Welcome to my personal page</p>
+        <div class="container">
+            <div class="hero-label">Industrial Engineering | Data Analytics</div>
+
+            <h1>Ali Nodin</h1>
+
+            <p class="subtitle">
+                M.Sc. Student in Industrial Engineering at Sharif University
+                of Technology, specializing in Systems Modeling and Data Analysis.
+                Interested in applying data analytics, predictive modeling,
+                and optimization to real-world decision-making problems.
+            </p>
+
+            <div class="hero-buttons">
+                <a class="button button-primary"
+                   href="https://github.com/nodinali"
+                   target="_blank" rel="noopener noreferrer">
+                    View GitHub
+                </a>
+
+                <a class="button button-outline"
+                   href="https://www.linkedin.com/in/nodinali/"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn Profile
+                </a>
+
+                <a class="button button-outline"
+                   href="mailto:nodinali@yahoo.com">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <p>Hi! I'm Ali Nodin, and this is my space on the web.</p>
-        <p>I'm passionate about programming, web development, and exploring new technologies.</p>
-        <p>You can check out my projects on <a href="https://github.com/nodinali" target="_blank">GitHub</a>.</p>
+    <main class="container">
+
+        <!-- About -->
+        <section id="about">
+            <h2>About Me</h2>
+
+            <p class="about-text">
+                I am an Industrial Engineering graduate student at
+                Sharif University of Technology, with a background in
+                information systems, operations research, and data analytics.
+                I ranked 2nd nationwide in the Master's Entrance Examination.
+
+                <br><br>
+
+                My interests lie at the intersection of data-driven
+                decision-making, predictive modeling, and mathematical
+                optimization. I enjoy working with data to understand
+                complex problems and develop practical analytical solutions.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Data Analytics</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Operations Research</span>
+                <span class="tag">Decision Support</span>
+                <span class="tag">Sports Analytics</span>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2>Education</h2>
+
+            <div class="card">
+                <h3>Sharif University of Technology</h3>
+                <div class="meta">
+                    M.Sc. in Industrial Engineering |
+                    Systems Modeling & Data Analysis |
+                    2025 – Present
+                </div>
+                <p>
+                    Ranked 2nd nationwide in the Master's Entrance Examination.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Amirkabir University of Technology</h3>
+                <div class="meta">
+                    B.Sc. in Industrial Engineering | 2019 – 2024
+                </div>
+                <p>
+                    Additional Certificate: Information Systems Elective Track.
+                </p>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <h2>Experience & Research</h2>
+
+            <div class="card">
+                <h3>Teaching Assistant – Data-Driven Decision Making</h3>
+                <div class="meta">
+                    Sharif University of Technology | Fall 2026
+                </div>
+                <ul>
+                    <li>
+                        Designed and graded assignments on predictive
+                        modeling techniques.
+                    </li>
+                    <li>
+                        Designed, mentored, and evaluated course projects
+                        focused on data-driven modeling and decision-making.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Python Instructor – Problem-Solving Oriented Course</h3>
+                <div class="meta">
+                    NODET | Bushehr, Iran | Summer 2025
+                </div>
+                <ul>
+                    <li>
+                        Designed and taught Python programming to middle
+                        school students aged 13–15.
+                    </li>
+                    <li>
+                        Emphasized algorithmic thinking and problem-solving
+                        through hands-on coding exercises.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Football Data Analytics – 12th Man</h3>
+                <div class="meta">
+                    Research Group Team Member | 2024 – 2026
+                </div>
+                <ul>
+                    <li>
+                        Presented research on improving the computational
+                        efficiency and spatial granularity of the Expected
+                        Threat (xT) model at the KU Leuven Sports Analytics
+                        Symposium, Belgium (April 2026).
+                    </li>
+                    <li>
+                        Conducted literature reviews and participated in
+                        research journal clubs.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Selected Projects -->
+        <section id="projects">
+            <h2>Selected Projects</h2>
+
+            <div class="card">
+                <h3>Heart Disease Prediction & Decision Support</h3>
+                <div class="meta">
+                    Data-Driven Decision Making Course | Fall 2026
+                </div>
+                <p>
+                    Performed end-to-end data analytics in R, including
+                    data cleaning, feature selection, and exploratory
+                    data analysis. Implemented Logistic Regression,
+                    Random Forest, and SVM, and applied SHAP for
+                    model interpretability.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Sports Talent Identification Based on Physiological Measurements</h3>
+                <div class="meta">
+                    Bachelor's Thesis | 2024
+                </div>
+                <p>
+                    Developed a composite talent assessment model using
+                    curve-fitting techniques and expert-based attribute
+                    weights across five sports disciplines. Designed a
+                    user interface for generating sport-specific talent scores.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Programming</h3>
+                    <p>Python, R, SQL</p>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Data & Visualization</h3>
+                    <p>Power BI, Excel, SHAP</p>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Analytical Methods</h3>
+                    <p>
+                        Data Analytics, Machine Learning,
+                        Predictive Modeling
+                    </p>
+                </div>
+
+                <div class="skill-box">
+                    <h3>Industrial Engineering</h3>
+                    <p>
+                        Mathematical Optimization,
+                        Discrete-Event Simulation, ARENA
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Contact</h2>
+
+            <p class="about-text">
+                Feel free to connect with me regarding data analytics,
+                industrial engineering, research, or professional opportunities.
+            </p>
+
+            <div class="contact-links" style="margin-top: 20px;">
+                <a href="mailto:nodinali@yahoo.com">Email</a>
+
+                <a href="https://www.linkedin.com/in/nodinali/"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+                <a href="https://github.com/nodinali"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+            </div>
+        </section>
+
     </main>
 
     <footer>
-        &copy; 2025 Ali Nodin. All rights reserved.
+        &copy; 2026 Ali Nodin. All rights reserved.
     </footer>
+
 </body>
 </html>
+```
